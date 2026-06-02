@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국악 AI 장단 게임</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>국악 AI 장단 놀이</h1>
+
+  <div class="card">
+    <h2>장단 규칙</h2>
+
+    <ul>
+      <li>덩 → 박수</li>
+      <li>덕 → 오른손 들기</li>
+      <li>쿵 → 왼손 들기</li>
+    </ul>
+
+    <button id="startBtn">장단 시작</button>
+  </div>
+
+  <div class="card">
+    <h2>현재 장단</h2>
+    <div id="beatBox">준비!</div>
+  </div>
+
+  <div class="card">
+    <h2>인식 결과</h2>
+    <div id="gestureBox">손동작 대기중...</div>
+    <div id="score">점수: 0</div>
+  </div>
+
+  <div class="card">
+    <h2>카메라</h2>
+    <video id="video" autoplay playsinline></video>
+  </div>
+
+  <div class="card">
+    <h2>놀이 퀴즈</h2>
+
+    <p>
+      개고리개골청의 알맞은 동작을 고르세요!
+    </p>
+
+    <div id="quizArea">
+
+      <div class="dropzone" id="dropzone">
+        여기에 드래그!
+      </div>
+
+      <div class="choices">
+
+        <div class="choice" draggable="true" data-answer="false">
+          점프하기
+        </div>
+
+        <div class="choice" draggable="true" data-answer="true">
+          쭈그려 박수치기
+        </div>
+
+        <div class="choice" draggable="true" data-answer="false">
+          누워있기
+        </div>
+
+      </div>
+
+      <button id="checkBtn">정답 확인</button>
+
+      <div id="quizResult"></div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
